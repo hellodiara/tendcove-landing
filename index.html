@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tendcove — Vetted childcare, on demand. No browsing. No haggling.</title>
+<meta name="description" content="Tendcove matches you with a vetted, background-checked sitter in minutes — for date nights, sick days, and emergencies. No browsing, no haggling.">
+<!-- Open Graph (Facebook, iMessage, LinkedIn link previews) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tendcove — Trusted care, the moment you need it">
+<meta property="og:description" content="Tendcove matches you with a vetted, background-checked sitter in minutes — for date nights, sick days, and emergencies. No browsing, no haggling.">
+<meta property="og:site_name" content="Tendcove">
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tendcove — Trusted care, the moment you need it">
+<meta name="twitter:description" content="Tendcove matches you with a vetted, background-checked sitter in minutes — for date nights, sick days, and emergencies. No browsing, no haggling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#F6EFE3; --sand2:#EFE5D4; --ink:#2B2521; --ink-soft:#6A5F55;
+    --clay:#C75D3E; --clay-deep:#A8482D; --sage:#3E6B5C; --sage-soft:#E3EDE8;
+    --gold:#D8A24A; --card:#FFFCF6; --line:#E4D9C7; --shadow:rgba(43,37,33,.13);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);background:var(--sand);
+    line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  .wrap{max-width:1140px;margin:0 auto;padding:0 26px}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--clay);color:#fff}
+
+  /* ---------- nav ---------- */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);
+    background:rgba(246,239,227,.82);border-bottom:1px solid rgba(228,217,199,.7)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{font-family:'Fraunces',serif;font-weight:600;font-size:24px;letter-spacing:-.01em;display:inline-flex;align-items:center}
+  .logo span{color:var(--clay)}
+  .beta-tag{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:9.5px;font-weight:800;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--clay);background:rgba(199,93,62,.1);
+    border:1px solid rgba(199,93,62,.28);padding:2px 6px;border-radius:6px;margin-left:9px;line-height:1}
+  .nav-links{display:flex;align-items:center;gap:30px;font-size:14.5px;font-weight:500}
+  .nav-links a.hide-m{color:var(--ink-soft)}
+  .nav-links a.hide-m:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;
+    padding:11px 20px;border-radius:12px;cursor:pointer;border:none;font-family:inherit;transition:transform .15s,box-shadow .15s}
+  .btn-primary{background:var(--clay);color:#fff;box-shadow:0 10px 22px -10px var(--clay-deep)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 26px -10px var(--clay-deep)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--ink)}
+  @media(max-width:740px){.hide-m{display:none}}
+
+  /* ---------- hero ---------- */
+  header.hero{position:relative;padding:72px 0 40px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      radial-gradient(680px 380px at 88% 0%, rgba(199,93,62,.13), transparent 62%),
+      radial-gradient(560px 420px at 2% 70%, rgba(62,107,92,.11), transparent 58%);}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+  @media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:36px}}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+    letter-spacing:.04em;color:var(--sage);background:var(--sage-soft);
+    border:1px solid rgba(62,107,92,.25);padding:7px 13px;border-radius:999px}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--sage);
+    box-shadow:0 0 0 0 rgba(62,107,92,.5);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,107,92,.5)}70%{box-shadow:0 0 0 7px rgba(62,107,92,0)}100%{box-shadow:0 0 0 0 rgba(62,107,92,0)}}
+  h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(42px,6.2vw,72px);
+    line-height:1.02;letter-spacing:-.022em;margin:22px 0 0}
+  h1 em{font-style:italic;color:var(--clay)}
+  .hero p.sub{font-size:clamp(17px,2.1vw,20px);color:var(--ink-soft);max-width:480px;margin:22px 0 0}
+  .hero p.sub b{color:var(--ink);font-weight:600}
+
+  /* waitlist form */
+  .capture{margin-top:30px;max-width:440px}
+  .capture form{display:flex;gap:9px;background:var(--card);border:1px solid var(--line);
+    border-radius:15px;padding:7px;box-shadow:0 14px 30px -18px var(--shadow)}
+  .capture input{flex:1;border:none;background:transparent;font-family:inherit;font-size:15px;
+    padding:0 12px;color:var(--ink);outline:none}
+  .capture input::placeholder{color:#a89a89}
+  .capture .btn-primary{white-space:nowrap;padding:12px 18px}
+  .micro{display:flex;align-items:center;gap:16px;margin-top:14px;font-size:13px;color:var(--ink-soft);flex-wrap:wrap}
+  .micro span{display:flex;align-items:center;gap:6px}
+  .ok-note{margin-top:14px;font-size:14px;font-weight:600;color:var(--sage);display:none}
+  .ok-note.show{display:block;animation:fade .4s}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* avatar trust strip */
+  .trust-strip{display:flex;align-items:center;gap:14px;margin-top:30px}
+  .stack{display:flex}
+  .stack .av{width:38px;height:38px;border-radius:50%;border:2.5px solid var(--sand);
+    margin-left:-11px;display:grid;place-items:center;color:#fff;font-family:'Fraunces',serif;
+    font-weight:600;font-size:14px}
+  .stack .av:first-child{margin-left:0}
+  .trust-strip .tx{font-size:13.5px;color:var(--ink-soft)}
+  .trust-strip .tx b{color:var(--ink);font-weight:700}
+  .trust-strip .stars{color:var(--gold);letter-spacing:1px}
+
+  /* hero phone visual */
+  .hero-visual{position:relative;display:flex;justify-content:center}
+  .phone{border-radius:42px;background:#1f1b18;padding:9px;width:300px;
+    box-shadow:0 40px 80px -30px rgba(43,37,33,.5);position:relative;z-index:2}
+  .screen{border-radius:34px;overflow:hidden;background:var(--sand);height:586px;display:flex;flex-direction:column}
+  .sbar{display:flex;justify-content:space-between;padding:13px 22px 6px;font-size:11px;font-weight:700}
+  .sbar .d{display:flex;gap:3px}.sbar .d i{width:4px;height:4px;border-radius:50%;background:var(--ink);opacity:.5}
+  .sc-body{flex:1;padding:8px 18px 18px;display:flex;flex-direction:column}
+  .sc-brand{font-family:'Fraunces',serif;font-weight:600;font-size:18px}.sc-brand span{color:var(--clay)}
+  .sc-h{font-family:'Fraunces',serif;font-size:23px;font-weight:600;line-height:1.08;margin:6px 0 14px;letter-spacing:-.01em}
+  .needs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .need{border-radius:15px;padding:13px;min-height:96px;display:flex;flex-direction:column;
+    justify-content:space-between;border:1px solid var(--line);background:var(--card)}
+  .need.hot{background:linear-gradient(160deg,#2f4940,var(--sage));border:none;color:#fff}
+  .need .ic{font-size:20px}.need b{font-size:13.5px}.need small{font-size:10.5px;color:var(--ink-soft)}
+  .need.hot small{color:rgba(255,255,255,.78)}
+  .cg{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:15px;
+    padding:11px;display:flex;gap:10px;align-items:center}
+  .cg .cav{width:42px;height:42px;border-radius:12px;background:var(--sage);display:grid;place-items:center;
+    color:#fff;font-family:'Fraunces',serif;font-weight:600;font-size:16px}
+  .cg .nm{font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:5px}
+  .cg .ln{font-size:11px;color:var(--ink-soft)}
+  .cg .bd{display:flex;gap:4px;margin-top:5px}
+  .mini{font-size:9px;font-weight:700;padding:3px 6px;border-radius:6px;background:var(--sage-soft);
+    color:var(--sage);display:inline-flex;gap:3px;align-items:center}
+  .cg .pr{margin-left:auto;text-align:right}.cg .pr b{font-family:'Fraunces',serif;font-size:15px}
+  .cg .pr small{display:block;font-size:9px;color:var(--ink-soft)}
+  .float{position:absolute;z-index:3;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:11px 13px;box-shadow:0 16px 34px -16px var(--shadow);display:flex;align-items:center;gap:9px}
+  .float .ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none}
+  .float b{font-size:12.5px}.float small{font-size:11px;color:var(--ink-soft);display:block}
+  .f1{top:60px;left:-26px;animation:bob 5s ease-in-out infinite}
+  .f2{bottom:80px;right:-30px;animation:bob 5s ease-in-out infinite .8s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  @media(max-width:880px){.f1{left:0}.f2{right:0}}
+
+  /* ---------- logo / proof bar ---------- */
+  .proofbar{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:rgba(255,252,246,.5);margin-top:30px}
+  .proofbar .wrap{display:flex;align-items:center;justify-content:space-between;
+    padding:20px 26px;gap:30px;flex-wrap:wrap}
+  .proofbar .lab{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+  .proofbar .items{display:flex;gap:30px;flex-wrap:wrap;font-weight:600;font-size:14.5px;color:var(--ink-soft)}
+  .proofbar .items span{display:flex;align-items:center;gap:7px}
+
+  /* ---------- section scaffolding ---------- */
+  section{padding:84px 0}
+  .seclead{text-align:center;max-width:640px;margin:0 auto 52px}
+  .sectag{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--clay-deep);text-transform:uppercase}
+  .seclead h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(30px,4vw,44px);
+    line-height:1.08;letter-spacing:-.015em;margin:12px 0 0}
+  .seclead p{font-size:17px;color:var(--ink-soft);margin-top:16px}
+
+  /* problem → solution */
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:880px;margin:0 auto}
+  @media(max-width:720px){.vs{grid-template-columns:1fr}}
+  .vs-card{border-radius:22px;padding:30px}
+  .vs-old{background:var(--card);border:1px solid var(--line)}
+  .vs-new{background:linear-gradient(165deg,#2f4940,var(--sage));color:#fff}
+  .vs-card h3{font-family:'Fraunces',serif;font-size:21px;font-weight:600;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .vs-card ul{list-style:none;display:flex;flex-direction:column;gap:13px}
+  .vs-card li{display:flex;gap:11px;font-size:15px;align-items:flex-start}
+  .vs-old li{color:var(--ink-soft)}
+  .x{flex:none;width:20px;height:20px;border-radius:50%;background:var(--sand2);color:var(--ink-soft);
+    display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px}
+  .ch{flex:none;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;
+    display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  @media(max-width:820px){.steps{grid-template-columns:1fr}}
+  .step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 26px}
+  .step .n{font-family:'Fraunces',serif;font-style:italic;font-size:40px;color:var(--clay);opacity:.85;line-height:1}
+  .step h3{font-family:'Fraunces',serif;font-size:20px;font-weight:600;margin:12px 0 8px}
+  .step p{font-size:14.5px;color:var(--ink-soft)}
+
+  /* trust / safety band */
+  .safety{background:var(--ink);color:#f6efe3;border-radius:30px;padding:60px 50px;
+    display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  @media(max-width:820px){.safety{grid-template-columns:1fr;padding:42px 30px;gap:32px}}
+  .safety h2{font-family:'Fraunces',serif;font-size:clamp(28px,3.6vw,40px);font-weight:600;line-height:1.1;letter-spacing:-.01em}
+  .safety h2 em{font-style:italic;color:var(--gold)}
+  .safety p{color:rgba(246,239,227,.7);font-size:16px;margin-top:16px}
+  .tiers{display:flex;flex-direction:column;gap:14px}
+  .tier{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;
+    padding:18px 20px;display:flex;gap:15px;align-items:center}
+  .tier .badge{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:20px}
+  .tier .tt b{font-size:15.5px;display:block}
+  .tier .tt small{font-size:13px;color:rgba(246,239,227,.6)}
+  .tier .pillv{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:4px 9px;border-radius:7px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+  @media(max-width:720px){.stats{grid-template-columns:1fr 1fr}}
+  .stat .big{font-family:'Fraunces',serif;font-size:clamp(36px,5vw,52px);font-weight:600;color:var(--clay);letter-spacing:-.02em}
+  .stat .lab{font-size:14px;color:var(--ink-soft);margin-top:4px}
+
+  /* testimonials */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:820px){.quotes{grid-template-columns:1fr}}
+  .quote{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column}
+  .quote .stars{color:var(--gold);font-size:14px;letter-spacing:2px}
+  .quote p{font-size:15.5px;margin:13px 0 18px;font-family:'Fraunces',serif;font-weight:500;line-height:1.4}
+  .quote .by{display:flex;align-items:center;gap:11px;margin-top:auto}
+  .quote .by .av{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:#fff;
+    font-family:'Fraunces',serif;font-weight:600}
+  .quote .by b{font-size:14px;display:block}.quote .by small{font-size:12.5px;color:var(--ink-soft)}
+
+  /* dual CTA (caregivers) */
+  .dual{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:720px){.dual{grid-template-columns:1fr}}
+  .dcard{border-radius:24px;padding:38px 34px}
+  .dcard.parents{background:linear-gradient(160deg,#fff,#fbf2e6);border:1px solid var(--line)}
+  .dcard.sitters{background:linear-gradient(160deg,#e8efea,#dde9e2);border:1px solid rgba(62,107,92,.2)}
+  .dcard h3{font-family:'Fraunces',serif;font-size:26px;font-weight:600;letter-spacing:-.01em}
+  .dcard p{font-size:15.5px;color:var(--ink-soft);margin:12px 0 22px}
+  .dcard .btn{width:100%;justify-content:center}
+  .btn-sage{background:var(--sage);color:#fff;box-shadow:0 10px 22px -10px #2a4a3f}
+  .btn-sage:hover{transform:translateY(-1px)}
+
+  /* FAQ */
+  .faq{max-width:760px;margin:0 auto}
+  .qa{border-bottom:1px solid var(--line)}
+  .qa summary{cursor:pointer;list-style:none;padding:22px 4px;font-family:'Fraunces',serif;font-size:18px;
+    font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary .pm{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);
+    display:grid;place-items:center;font-size:18px;color:var(--clay);transition:transform .2s}
+  .qa[open] summary .pm{transform:rotate(45deg)}
+  .qa .ans{padding:0 4px 22px;font-size:15px;color:var(--ink-soft);max-width:660px}
+
+  /* final CTA */
+  .final{text-align:center;background:
+      radial-gradient(600px 300px at 50% 0%, rgba(199,93,62,.14), transparent 60%);
+    padding:90px 0}
+  .final h2{font-family:'Fraunces',serif;font-size:clamp(34px,5vw,56px);font-weight:600;
+    line-height:1.04;letter-spacing:-.02em}
+  .final h2 em{font-style:italic;color:var(--clay)}
+  .final .capture{margin:30px auto 0}
+
+  /* footer */
+  footer.foot{border-top:1px solid var(--line);padding:44px 0 56px;background:rgba(255,252,246,.4)}
+  .foot-in{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap}
+  .foot .logo{font-size:22px}
+  .foot p{font-size:13.5px;color:var(--ink-soft);max-width:280px;margin-top:10px}
+  .foot-cols{display:flex;gap:56px;flex-wrap:wrap}
+  .foot-col h5{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px}
+  .foot-col a{display:block;font-size:14px;margin-bottom:9px;color:var(--ink);opacity:.8}
+  .foot-col a:hover{opacity:1}
+  .foot-bottom{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .foot-social{display:flex;gap:10px;margin-top:20px}
+  .foot-social a{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+    background:var(--card);display:grid;place-items:center;color:var(--ink-soft);
+    transition:color .15s,border-color .15s,transform .15s,box-shadow .15s}
+  .foot-social a:hover{color:var(--clay);border-color:var(--clay);transform:translateY(-2px);
+    box-shadow:0 8px 18px -10px var(--clay-deep)}
+  .foot-social svg{width:17px;height:17px;fill:currentColor}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="wrap nav-in">
+    <div class="logo">Tend<span>cove</span><span class="beta-tag">beta</span></div>
+    <div class="nav-links">
+      <a href="#how" class="hide-m">How it works</a>
+      <a href="#safety" class="hide-m">Safety</a>
+      <a href="#sitters" class="hide-m">For sitters</a>
+      <a href="#waitlist" class="btn btn-primary">Get early access</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>Now onboarding sitters in Brooklyn</span>
+      <h1>A trusted sitter,<br>in <em>minutes</em> — not<br>a hiring project.</h1>
+      <p class="sub">Tell Tendcove what you need. We match you with a <b>vetted, background-checked caregiver</b> nearby. No scrolling profiles. No reading applications. No haggling over rates.</p>
+
+      <div class="capture" id="waitlist">
+        <form onsubmit="return joinWaitlist(event,'hero')">
+          <input type="email" required placeholder="Enter your email" aria-label="Email">
+          <button class="btn btn-primary" type="submit">Get early access</button>
+        </form>
+        <div class="ok-note" id="ok-hero">✓ You're on the list — we'll be in touch as we open your neighborhood.</div>
+        <div class="micro">
+          <span>🛡️ Every sitter ID + background verified</span>
+          <span>⚡ Emergency care in ~12 min</span>
+        </div>
+      </div>
+
+      <div class="trust-strip">
+        <div class="stack">
+          <div class="av" style="background:#3E6B5C">A</div>
+          <div class="av" style="background:#C75D3E">J</div>
+          <div class="av" style="background:#D8A24A">N</div>
+          <div class="av" style="background:#7A6A92">M</div>
+        </div>
+        <div class="tx"><span class="stars">★★★★★</span> &nbsp;<b>2,400+ parents</b> on the early-access list</div>
+      </div>
+    </div>
+
+    <!-- phone visual -->
+    <div class="hero-visual">
+      <div class="float f1">
+        <div class="ico" style="background:var(--sage-soft)">🛡️</div>
+        <div><b>Background verified</b><small>ID, criminal & CPR checked</small></div>
+      </div>
+      <div class="float f2">
+        <div class="ico" style="background:#f7e6cf">⚡</div>
+        <div><b>Matched in 11 sec</b><small>Emergency · tonight</small></div>
+      </div>
+
+      <div class="phone">
+        <div class="screen">
+          <div class="sbar"><span>9:41</span><span class="d"><i></i><i></i><i></i></span></div>
+          <div class="sc-body">
+            <div class="sc-brand">Tend<span>cove</span></div>
+            <div class="sc-h">Evening, Maya.<br>What do you need?</div>
+            <div class="needs">
+              <div class="need hot"><div class="ic">⚡</div><div><b>Tonight</b><br><small>Emergency · ~12 min</small></div></div>
+              <div class="need"><div class="ic">🌙</div><div><b>Date Night</b><br><small>Schedule ahead</small></div></div>
+              <div class="need"><div class="ic">🔁</div><div><b>Recurring</b><br><small>Weekly sitter</small></div></div>
+              <div class="need"><div class="ic">🧺</div><div><b>Helper</b><br><small>You're home</small></div></div>
+            </div>
+            <div class="cg">
+              <div class="cav">A</div>
+              <div>
+                <div class="nm">Amara · <span style="color:var(--gold);font-size:11px">★ 4.96</span></div>
+                <div class="ln">0.6 mi · 8 min away</div>
+                <div class="bd"><span class="mini">🛡️ Infant</span><span class="mini">🛡️ CPR</span></div>
+              </div>
+              <div class="pr"><b>$24</b><small>/hr all-in</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- proof bar -->
+  <div class="proofbar">
+    <div class="wrap">
+      <span class="lab">Built for the way families actually need care</span>
+      <div class="items">
+        <span>🌙 Date nights</span>
+        <span>⚡ Emergency &amp; sick days</span>
+        <span>🔁 Recurring weekly</span>
+        <span>🧺 Mother's helper</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- PROBLEM / SOLUTION -->
+<section>
+  <div class="wrap">
+    <div class="seclead reveal">
+      <span class="sectag">The difference</span>
+      <h2>Hiring care shouldn't feel like a second job.</h2>
+      <p>Every other app hands you a directory and makes you do the work — at the exact moment you have none to spare.</p>
+    </div>
+    <div class="vs">
+      <div class="vs-card vs-old reveal">
+        <h3>😮‍💨 The old way</h3>
+        <ul>
+          <li><span class="x">✕</span> Post a job, then wait for applications to trickle in</li>
+          <li><span class="x">✕</span> Scroll dozens of profiles and vet strangers yourself</li>
+          <li><span class="x">✕</span> Chase references and verify background checks alone</li>
+          <li><span class="x">✕</span> Negotiate rates, then pay off-platform with no protection</li>
+          <li><span class="x">✕</span> Start all over again next time</li>
+        </ul>
+      </div>
+      <div class="vs-card vs-new reveal">
+        <h3>🤍 The Tendcove way</h3>
+        <ul>
+          <li><span class="ch">✓</span> Say what you need in one sentence — or one tap</li>
+          <li><span class="ch">✓</span> We match you with a pre-vetted sitter, or your top 3</li>
+          <li><span class="ch">✓</span> Every caregiver is ID &amp; background verified before they're on Tendcove</li>
+          <li><span class="ch">✓</span> One transparent price, paid securely in-app</li>
+          <li><span class="ch">✓</span> Favorite them for one-tap rebooking forever</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" style="background:rgba(255,252,246,.55);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="seclead reveal">
+      <span class="sectag">How it works</span>
+      <h2>Three taps to a sitter at your door.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="n">01</div>
+        <h3>Tell us the need</h3>
+        <p>Date night Saturday? Sick kid tomorrow? A sitter right now? Pick the occasion and describe your kids once — we remember the rest.</p>
+      </div>
+      <div class="step reveal">
+        <div class="n">02</div>
+        <h3>We match, you don't browse</h3>
+        <p>Tendcove ranks every available, verified sitter by trust, distance and fit. Emergencies are auto-dispatched; date nights surface your top three.</p>
+      </div>
+      <div class="step reveal">
+        <div class="n">03</div>
+        <h3>Confirm &amp; relax</h3>
+        <p>One transparent price, paid in-app. Get a geofenced check-in the moment they arrive, live updates through the sit, and tap-to-review after.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section id="safety">
+  <div class="wrap">
+    <div class="safety reveal">
+      <div>
+        <span class="sectag" style="color:var(--gold)">Trust, by design</span>
+        <h2>The bar for your kids is <em>higher</em> than a ride.</h2>
+        <p>So we built trust into the product itself. Every skill a caregiver shows is tagged by how it was verified — you can read a sitter's trustworthiness in a single glance.</p>
+        <p style="margin-top:18px;color:rgba(246,239,227,.85);font-weight:600">🛡️ ID match · criminal background · CPR &amp; first-aid · re-checked on a cadence — plus in-app messaging, geofenced check-in, an emergency line, and active-booking insurance.</p>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <div class="badge" style="background:var(--sage)">🛡️</div>
+          <div class="tt"><b>Verified</b><small>ID, background &amp; credentials — checked by us, never self-claimed.</small></div>
+          <span class="pillv" style="background:var(--sage);color:#fff">Platform</span>
+        </div>
+        <div class="tier">
+          <div class="badge" style="background:var(--gold)">★</div>
+          <div class="tt"><b>Confirmed by families</b><small>"Infant care · confirmed by 41 families." Reputation you can't fake.</small></div>
+          <span class="pillv" style="background:var(--gold);color:#3a2c0e">Earned</span>
+        </div>
+        <div class="tier">
+          <div class="badge" style="background:rgba(255,255,255,.12)">＋</div>
+          <div class="tt"><b>Skills &amp; specialties</b><small>Swaddling, languages, meal prep, sick care, routine-setting &amp; more.</small></div>
+          <span class="pillv" style="background:rgba(255,255,255,.15);color:#fff">Declared</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section style="padding-top:30px">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat reveal"><div class="big" data-count="12">~12</div><div class="lab">min to emergency care</div></div>
+      <div class="stat reveal"><div class="big">100%</div><div class="lab">background-verified sitters</div></div>
+      <div class="stat reveal"><div class="big" data-count="3">3</div><div class="lab">taps from need to booked</div></div>
+      <div class="stat reveal"><div class="big">0</div><div class="lab">profiles you scroll</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="background:rgba(255,252,246,.55);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="seclead reveal">
+      <span class="sectag">Loved by early families</span>
+      <h2>Care you'd trust with your own.</h2>
+    </div>
+    <div class="quotes">
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Our sitter cancelled an hour before a wedding. Tendcove had a verified replacement at our door in fifteen minutes. I almost cried."</p>
+        <div class="by"><div class="av" style="background:#C75D3E">P</div><div><b>Priya & Dev</b><small>Bed-Stuy · two under three</small></div></div>
+      </div>
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>"I never see a list of strangers. I say what I need and get someone I'd already trust. That's the whole thing for me."</p>
+        <div class="by"><div class="av" style="background:#3E6B5C">M</div><div><b>Maya R.</b><small>Clinton Hill · newborn + toddler</small></div></div>
+      </div>
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>"The badges actually mean something. 'Infant care, confirmed by 40 families' is worth more than any bio I could read."</p>
+        <div class="by"><div class="av" style="background:#D8A24A">A</div><div><b>Aïcha B.</b><small>Bushwick · three kids</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DUAL CTA -->
+<section id="sitters">
+  <div class="wrap">
+    <div class="dual">
+      <div class="dcard parents reveal">
+        <h3>For parents</h3>
+        <p>Date nights, emergencies, sick days and recurring care — matched to a sitter you can trust, without lifting a finger to screen them.</p>
+        <a href="#waitlist" class="btn btn-primary" onclick="focusEmail()">Get early access</a>
+      </div>
+      <div class="dcard sitters reveal">
+        <h3>For caregivers</h3>
+        <p>Well-paid bookings near you, families that respect your time, fast payouts after every sit, and a profile where great work compounds into more.</p>
+        <a href="#waitlist" class="btn btn-sage" onclick="focusEmail()">Apply to sit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="background:rgba(255,252,246,.55);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="seclead reveal">
+      <span class="sectag">Good questions</span>
+      <h2>The things parents ask first.</h2>
+    </div>
+    <div class="faq">
+      <details class="qa reveal" open>
+        <summary>How are caregivers vetted? <span class="pm">+</span></summary>
+        <div class="ans">Before a sitter ever appears on Tendcove, we verify government ID, run a criminal background check, and confirm credentials like CPR and pediatric first aid. Checks are re-run on a regular cadence — not just once at signup. A caregiver can't receive a single request until they clear.</div>
+      </details>
+      <details class="qa reveal">
+        <summary>How fast can I actually get someone? <span class="pm">+</span></summary>
+        <div class="ans">For scheduled care like date nights, you'll have your top matches in under a minute. For "tonight" emergencies, we auto-dispatch the highest-ranked available sitter nearby — typically a confirmed match in around twelve minutes, depending on supply in your neighborhood.</div>
+      </details>
+      <details class="qa reveal">
+        <summary>How does pricing work? <span class="pm">+</span></summary>
+        <div class="ans">Tendcove sets one transparent, all-in price up front based on time, duration and the care needed — so there's no haggling and no surprise fees. You see exactly what the caregiver earns and what our service-and-safety fee covers before you confirm. Payment is held securely and only charged after check-out.</div>
+      </details>
+      <details class="qa reveal">
+        <summary>What happens during a booking? <span class="pm">+</span></summary>
+        <div class="ans">You get a geofenced check-in the moment your sitter arrives, in-app messaging and optional live updates through the sit, and a one-tap emergency line for both of you. Active bookings are covered by insurance. Afterward, a two-tap review keeps the whole community accountable.</div>
+      </details>
+      <details class="qa reveal">
+        <summary>Where is Tendcove available? <span class="pm">+</span></summary>
+        <div class="ans">We're launching neighborhood by neighborhood, starting in Brooklyn — Bed-Stuy, Bushwick and Clinton Hill first. We saturate one area before opening the next so there's always real sitter density. Join the early-access list and we'll tell you the moment we're live near you.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Your next night out is<br>one sentence <em>away</em>.</h2>
+      <div class="capture">
+        <form onsubmit="return joinWaitlist(event,'final')">
+          <input type="email" required placeholder="Enter your email" aria-label="Email">
+          <button class="btn btn-primary" type="submit">Get early access</button>
+        </form>
+        <div class="ok-note" id="ok-final">✓ You're on the list — welcome to Tendcove.</div>
+        <div class="micro" style="justify-content:center">
+          <span>No spam</span><span>·</span><span>Be first in your neighborhood</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <div class="logo">Tend<span>cove</span></div>
+        <p>Vetted, on-demand childcare for the moments you can't plan for — and the ones you can.</p>
+        <div class="foot-social">
+          <a href="https://www.linkedin.com/company/tendcove" aria-label="Tendcove on LinkedIn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/tendcove" aria-label="Tendcove on Instagram" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227a3.81 3.81 0 0 1-.899 1.382 3.744 3.744 0 0 1-1.38.896c-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421a3.716 3.716 0 0 1-1.379-.899 3.644 3.644 0 0 1-.9-1.38c-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.846-10.405a1.441 1.441 0 0 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg>
+          </a>
+          <a href="https://x.com/tendcove" aria-label="Tendcove on X" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.933zm-1.29 19.5h2.039L6.486 3.24H4.298l13.313 17.413z"/></svg>
+          </a>
+          <a href="https://tendcove.substack.com" aria-label="Tendcove on Substack" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>Product</h5>
+          <a href="#how">How it works</a>
+          <a href="#safety">Safety &amp; trust</a>
+          <a href="#waitlist">Early access</a>
+        </div>
+        <div class="foot-col">
+          <h5>Caregivers</h5>
+          <a href="#sitters">Become a sitter</a>
+          <a href="#safety">Vetting process</a>
+          <a href="#">Payouts</a>
+        </div>
+        <div class="foot-col">
+          <h5>Company</h5>
+          <a href="#">About</a>
+          <a href="#">Careers</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Tendcove. All rights reserved.</span>
+      <span>Privacy · Terms · Trust &amp; Safety</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function joinWaitlist(e, which){
+    e.preventDefault();
+    const form = e.target;
+    form.style.display = "none";
+    document.getElementById("ok-" + which).classList.add("show");
+    return false;
+  }
+  function focusEmail(){
+    setTimeout(()=>{ const i=document.querySelector("#waitlist input"); if(i) i.focus(); }, 400);
+  }
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach((en,i)=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} });
+  },{threshold:.14});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
